@@ -5,3 +5,8 @@ node_modules/
 .DS_Store
 *.log
 
+
+# self-hosted runtime state (VPS)
+data/
+tasks/
+threads/

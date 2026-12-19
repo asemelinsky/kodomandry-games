@@ -2,6 +2,21 @@
 
 Колекція маленьких мережевих ігор для уроків Кодомандрів. Двоє учнів заходять з різних пристроїв на одне URL, грають у тій самій кімнаті. State синхронізується через Upstash Redis (KV) на Vercel-бекенді. Polling 1.3–1.5s (без WebSocket — простіше і досить швидко для класного формату).
 
+## ✅ LIVE на VPS з 2026-12-19: **http://46.225.227.42/** (Vercel/Upstash більше не використовується)
+
+Працює через systemd `backend-node@kodomandry-games` (порт 8085) + nginx `/etc/nginx/sites-available/kodomandry-games`. Посилання давати саме з `http://` (на 443 за голим IP інший сертифікат). Домен `games.skillbridge.pp.ua` вже прописаний у nginx — лишилось додати A-запис у nic.ua і виконати `certbot --nginx -d games.skillbridge.pp.ua --redirect`.
+
+### Історія: чому переїхали
+
+(нижче — запис про поломку на Vercel)
+
+Upstash-база (`certain-tortoise-139888.upstash.io`) зникла (`ENOTFOUND`), тому на `*.vercel.app` усі `/api/*` дають 500 і в ігри не зайти. Олексій вирішив піти з Vercel — проєкт переноситься на VPS:
+
+- **Self-hosted сервер уже в репо:** `index.js` + `server/` (zero-dependency Node, локальна Upstash-сумісна KV). `api/*.js` **не змінювались**.
+- Запуск локально: `PORT=8085 node index.js` → http://127.0.0.1:8085
+- Розгортання на хості (systemd + nginx + DNS + HTTPS) — **чекає окремого «так»**: [`deploy/DEPLOY.md`](deploy/DEPLOY.md)
+- Нижчі розділи (Live-URL, Стек, Структура) описують Vercel-період; після розгортання оновити.
+
 ## 🎮 Ігри (всі live з 2026-06-06)
 
 | Гра | URL | Опис |

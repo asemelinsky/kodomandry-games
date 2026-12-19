@@ -1,0 +1,7 @@
+# Self-hosted VPS-сервер — не для Vercel-збірки
+index.js
+server/
+data/
+tasks/
+threads/
+deploy/
